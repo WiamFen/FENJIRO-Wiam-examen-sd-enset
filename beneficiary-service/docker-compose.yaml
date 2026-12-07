@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: 'postgres:17'
+    environment:
+      - 'POSTGRES_DB=beneficiary_db'
+      - 'POSTGRES_PASSWORD=1234'
+      - 'POSTGRES_USER=admin'
+    volumes:
+      - beneficiary_data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+    networks:
+      - beneficiary-net
+
+  pgadmin4:
+    image: dpage/pgadmin4
+    restart: always
+    ports:
+      - "8088:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: azer
+    volumes:
+      - beneficiary_pgadmin_data:/var/lib/pgadmin
+    networks:
+      - beneficiary-net
+
+volumes:
+  beneficiary_data:
+  beneficiary_pgadmin_data:
+
+networks:
+  beneficiary-net:
+    driver: bridge
