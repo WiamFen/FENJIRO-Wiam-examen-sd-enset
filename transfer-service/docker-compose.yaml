@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: 'postgres:17'
+    environment:
+      - 'POSTGRES_DB=transfer_db'
+      - 'POSTGRES_PASSWORD=1234'
+      - 'POSTGRES_USER=admin'
+    volumes:
+      - transfer_data:/var/lib/postgresql/data
+    ports:
+      - '5433:5432'
+    networks:
+      - transfer-net
+
+  pgadmin4:
+    image: dpage/pgadmin4
+    restart: always
+    ports:
+      - "8089:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: azer
+    volumes:
+      - transfer_pgadmin_data:/var/lib/pgadmin
+    networks:
+      - transfer-net
+
+volumes:
+  transfer_data:
+  transfer_pgadmin_data:
+
+networks:
+  transfer-net:
+    driver: bridge
